@@ -1,0 +1,8 @@
+# Exemplo inativo. Atualizações de actions continuam revisadas por Pull Request e fixadas por SHA.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 2

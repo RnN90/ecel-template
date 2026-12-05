@@ -1,0 +1,28 @@
+# Changelog
+
+## Unreleased
+
+### Escopo do repository-check
+
+- `repository_checks.py` avalia somente arquivos versionáveis (rastreados ou não ignorados) quando há Git; fora do Git, a árvore inteira.
+- Registros históricos (`.md`/`.json`) podem ser declarados em `governance/repository.json` (`historical_host_paths.files`) com a contagem preservada de caminhos pessoais; qualquer caminho novo falha. Código e workflows não podem ser declarados.
+- Testes em `tests/test_repository_checks.py`, executados por `make repository-check`.
+
+### Homologação inicial do GitHub Actions
+
+- `quality.yml` ativo somente por `workflow_dispatch` no runner `ubuntu-26.04`, sem artifacts, cache, secrets ou OIDC; evidências no job summary.
+- Guard do aceite remoto temporário (`scripts/rb002_guard.py`): fora do escopo, prazo ou primeira execução aprovados, TFLint, Trivy e a auditoria de binários bloqueiam.
+
+### Revisão final de engenharia
+
+- Makefile público reduzido aos comandos de consumo (`repository-check`, `bootstrap-quality`, `quality`, `quality-security`), com valores padrão em `local/`; removidos alvos que dependiam da instalação privada.
+- Removidos do scaffolding: placeholders de `src/`, `terraform/` e `docs/{architecture,challenges,assessment,finops}`, `metadata.json` e `policy/` duplicados da fixture, `pyproject.toml`/`uv.lock` sem projeto, `AGENTS.md`, `CODEOWNERS.example` e referências curtas a documentos de outros repositórios. A evolução da estrutura está em `docs/USAGE.md`.
+- `validate_foundation.py`, `active_quality.py` e `repository_profile.py` deixam de ser distribuídos; `quality_gates.py` só carrega a instalação residente quando nenhum prefixo portável é informado.
+- QUALITY_GATES.md incorporado a `docs/FRAMEWORK.md`; README reestruturado.
+
+### Histórico anterior
+
+- Bootstrap inicial e política de documentação preservados no histórico.
+- Localização integral da prosa e preservação da terminologia técnica.
+- Consolidação de Golden Path, scaffolding e framework reutilizável, com referências às fontes oficiais.
+- Framework, pins, locks, licenças e fixtures técnicas preservados. Sem release, Deployment ou ativação de Workflow.

@@ -1,0 +1,28 @@
+[project]
+name = "uv-project-smoke-test"
+version = "0.1.0"
+description = "Fixture sintética para validação dos Quality Gates ECEL"
+requires-python = ">=3.13.18,<3.14"
+dependencies = [
+    "httpx>=0.29.0",
+]
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.ruff]
+target-version = "py313"
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
