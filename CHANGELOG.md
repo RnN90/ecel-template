@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Formalização das decisões de segurança (até 19/03/2027 UTC)
+
+- `docs/TOOLCHAIN_SECURITY.md`: formalizada a aceitação temporária de risco até `2027-03-19` (UTC), com revisões intermediárias em `2027-01-19` e `2027-02-19`, restrita aos 9 CVEs analisados em `opa 1.23.0`, `terraform-docs 0.25.1`, `tflint 0.66.0` e `trivy 0.77.0` e à suspensão do Gitleaks (`ECEL-FND-013`).
+- `template-inventory.json`: atualizados os hashes SHA-256 de `docs/TOOLCHAIN_SECURITY.md` e `CHANGELOG.md`.
+
 ### Auditoria de segurança da toolchain (Plan 02.1)
 
 - `docs/TOOLCHAIN_SECURITY.md`: registrada a reavaliação de 19/12/2026 (`35` findings / `31 HIGH` em `stdlib v1.27.4` e `x/net v0.62.0`), documentada a suspensão do Gitleaks (`ECEL-FND-013` / `RS-003`) e a inelegibilidade da candidata `v8.30.1` (`1 CRITICAL`, `43 HIGH`).
