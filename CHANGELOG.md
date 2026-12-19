@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Auditoria de segurança da toolchain (Plan 02.1)
+
+- `docs/TOOLCHAIN_SECURITY.md`: registrada a reavaliação de 19/12/2026 (`35` findings / `31 HIGH` em `stdlib v1.27.4` e `x/net v0.62.0`), documentada a suspensão do Gitleaks (`ECEL-FND-013` / `RS-003`) e a inelegibilidade da candidata `v8.30.1` (`1 CRITICAL`, `43 HIGH`).
+- `template-inventory.json`: atualizados os hashes SHA-256 de `docs/TOOLCHAIN_SECURITY.md` e `CHANGELOG.md`.
+
 ### Alinhamento Module-First Engineering (documentação)
 
 - `README.md`: atualizado o posicionamento de `ecel-modules` na tabela do ecossistema para catálogo independente de módulos Terraform de padrão enterprise (*Module-First Engineering*), mantendo intactos o Quality Framework, `foundation.rego`, schemas, `metadata.json`, scripts e workflows.
