@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Alinhamento Module-First Engineering (documentação)
+
+- `README.md`: atualizado o posicionamento de `ecel-modules` na tabela do ecossistema para catálogo independente de módulos Terraform de padrão enterprise (*Module-First Engineering*), mantendo intactos o Quality Framework, `foundation.rego`, schemas, `metadata.json`, scripts e workflows.
+- Finding arquitetural registrado para a Phase 02: avaliar futuramente a generalização de `lab_id` em `validation/quality-project/policy/foundation.rego` para suportar LABs educacionais e projetos enterprise com backward compatibility.
+
 ### Escopo do repository-check
 
 - `repository_checks.py` avalia somente arquivos versionáveis (rastreados ou não ignorados) quando há Git; fora do Git, a árvore inteira.
