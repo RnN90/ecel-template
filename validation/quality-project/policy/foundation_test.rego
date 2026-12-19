@@ -160,3 +160,43 @@ test_reject_conflicting_region_and_regions if {
 		"budget_usd": 10,
 	}
 }
+
+test_reject_duplicate_regions if {
+	"Deployment profiles require exactly one of non-empty 'region' or unique non-empty 'regions' list" in main.deny with input as {
+		"schema_version": 2,
+		"program": "ECEL",
+		"project_type": "enterprise",
+		"project_id": "ecel-ai-gateway",
+		"owner": "platform-engineering",
+		"environment": "dev",
+		"cost_center": "ai-platform",
+		"regions": ["us-east-1", "us-east-1"],
+		"data_classification": "synthetic",
+		"budget_usd": 10,
+	}
+}
+
+test_reject_invalid_project_id_and_empty_owner if {
+	res := main.deny with input as {
+		"schema_version": 2,
+		"program": "ECEL",
+		"project_type": "module-catalog",
+		"project_id": "Invalid_ID",
+		"owner": "   ",
+		"data_classification": "synthetic",
+	}
+	"project_id must be lowercase kebab-case (3-64 chars)" in res
+	"Missing or invalid common string attribute: owner" in res
+}
+
+test_reject_lab_id_on_module_catalog if {
+	"lab_id is allowed only for project_type 'lab'" in main.deny with input as {
+		"schema_version": 2,
+		"program": "ECEL",
+		"project_type": "module-catalog",
+		"project_id": "ecel-modules",
+		"owner": "platform-engineering",
+		"data_classification": "synthetic",
+		"lab_id": "FOUNDATION",
+	}
+}
