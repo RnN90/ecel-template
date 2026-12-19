@@ -21,8 +21,9 @@ O template não impõe uma estrutura única. Um LAB serverless, um LAB Kubernete
 | --- | --- |
 | [ecel](https://github.com/RnN90/ecel) | Governança, padrões de engenharia, roadmap e catálogo |
 | **ecel-template** (este repositório) | Golden Path para criar LABs e Quality Framework |
-| [ecel-modules](https://github.com/RnN90/ecel-modules) | Catálogo incremental de módulos Terraform |
+| [ecel-modules](https://github.com/RnN90/ecel-modules) | Catálogo independente de módulos Terraform de padrão enterprise (Module-First) |
 | [ecel-aws-001-serverless-logistics](https://github.com/RnN90/ecel-aws-001-serverless-logistics) | AWS-001: Enterprise Serverless Logistics Platform |
+| [ecel-azure-001-serverless-logistics](https://github.com/RnN90/ecel-azure-001-serverless-logistics) | AZURE-001: Enterprise Serverless Logistics Platform |
 
 ## Criar um LAB
 
