@@ -9,7 +9,7 @@ Depois de usar **Use this template**, substitua a identidade do Golden Path pela
 | `README.md` | Reescreva para o LAB: cenário, objetivos, arquitetura, estado e próximos passos |
 | `NOTICE` | Troque o nome do projeto pelo nome do repositório do LAB |
 | `CHANGELOG.md` | Reinicie com a criação do LAB |
-| `governance/repository.json` | Ajuste `name` e use `role: lab` |
+| `governance/repository.json` | Ajuste `name` e use `role` adequado (`lab`, `enterprise`, `platform` ou `modules`) |
 | `.github/CODEOWNERS` | Informe o owner real, sem equipes fictícias |
 
 Execute `make repository-check` ao final.
@@ -46,7 +46,18 @@ Por padrão, `make quality` valida `validation/quality-project`. Quando o LAB ti
 make quality QUALITY_PROJECT="$PWD/terraform/environments/lab"
 ```
 
-O diretório informado é avaliado pelos 13 gates e precisa ter a mesma forma da fixture: código Terraform, `README.md` com o bloco do terraform-docs, `metadata.json` e `policy/` para o gate de policy, `src/`, `tests/`, `pyproject.toml` e `uv.lock` para os gates Python. Para um projeto somente Terraform, use como referência o perfil de aplicabilidade do [catálogo de módulos](https://github.com/RnN90/ecel-modules), que marca explicitamente como N/A os gates que não se aplicam.
+O diretório informado é avaliado pelos 13 gates e precisa ter a mesma forma da fixture: código Terraform, `README.md` com o bloco do terraform-docs, `metadata.json` (`schema_version = 2`) e `policy/` para o gate de policy, `src/`, `tests/`, `pyproject.toml` e `uv.lock` para os gates Python. Para um projeto somente Terraform, use como referência o perfil de aplicabilidade do [catálogo de módulos](https://github.com/RnN90/ecel-modules), que marca explicitamente como N/A os gates que não se aplicam.
+
+### Perfis de metadata (`schema_version = 2`)
+
+A policy `validation/quality-project/policy/foundation.rego` valida quatro perfis (`project_type`) em modo *fail-closed* (sem fallbacks permissivos):
+
+- `lab`: LABs educacionais; exige base comum (`schema_version = 2`, `program`, `project_type`, `project_id`, `owner`, `data_classification = "synthetic"`), atributos de deployment/FinOps (`environment`, `cost_center`, `budget_usd > 0`, `region` ou `regions`) e `lab_id`.
+- `enterprise`: projetos corporativos (ex.: `ECEL — AI Gateway Enterprise Platform`); exige base comum e atributos de deployment/FinOps, sem `lab_id`.
+- `platform`: plataformas compartilhadas; exige base comum e atributos de deployment/FinOps, sem `lab_id`.
+- `module-catalog`: catálogos independentes de módulos; exige apenas a base comum, sem região cloud, ambiente ou orçamento artificiais e sem `lab_id`.
+
+Consumidores legados (`AWS-001`, `AZURE-001`) preservam suas policies e contratos históricos mediante adoção **opt-in** de snapshots.
 
 ## 5. Manter o framework atualizado
 

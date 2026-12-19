@@ -1,5 +1,8 @@
 {
+  "schema_version": 2,
   "program": "ECEL",
+  "project_type": "lab",
+  "project_id": "ecel-foundation",
   "environment": "validation",
   "data_classification": "synthetic",
   "owner": "responsible-engineer",

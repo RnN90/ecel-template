@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Modelo genérico de metadata e policies (`schema_version = 2`, Plan 02.2)
+
+- `validation/quality-project/policy/foundation.rego` e `metadata.json`: evoluídos para `schema_version = 2` com suporte aos perfis `lab`, `enterprise`, `platform` e `module-catalog`, `lab_id` condicional apenas ao perfil `lab`, suporte multirregional (`regions`) e validação *fail-closed* sem fallbacks permissivos.
+- `validation/quality-project/policy/foundation_test.rego`: adicionados 12 testes unitários OPA positivos e negativos cobrindo todos os perfis, contrato legado e tentativas de contorno.
+- `docs/USAGE.md` e `template-inventory.json`: documentados os perfis, compatibilidade opt-in e hashes atualizados.
+
 ### Formalização das decisões de segurança (até 19/03/2027 UTC)
 
 - `docs/TOOLCHAIN_SECURITY.md`: formalizada a aceitação temporária de risco até `2027-03-19` (UTC), com revisões intermediárias em `2027-01-19` e `2027-02-19`, restrita aos 9 CVEs analisados em `opa 1.23.0`, `terraform-docs 0.25.1`, `tflint 0.66.0` e `trivy 0.77.0` e à suspensão do Gitleaks (`ECEL-FND-013`).
